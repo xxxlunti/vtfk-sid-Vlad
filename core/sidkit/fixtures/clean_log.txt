@@ -1,0 +1,2 @@
+shift-07 22:10 badge=4417 gate=B-7 IN
+shift-07 23:55 badge=4417 gate=B-7 OUT
