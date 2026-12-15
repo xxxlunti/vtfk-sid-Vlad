@@ -1,6 +1,7 @@
 use sha2::{Digest, Sha256};
 
 use sidkit::guard::{describe, sensor_summary, Calibration, GuardNode, NodeState, SensorReading};
+use sidkit::intel::process_all;
 use sidkit::logscan::{decode_fragment, pick_longer_coordinate};
 
 trait DataSource {
@@ -54,6 +55,17 @@ fn night6_demo() {
     println!("{}", sensor_summary(&node));
 }
 
+fn night7_demo() {
+    let _ = std::fs::write("fixtures/corrupted_log.bin", b"ok-line\n\xff\xfe\x00bad");
+    let paths = [
+        "fixtures/clean_log.txt",
+        "fixtures/missing_log.txt",
+        "fixtures/corrupted_log.bin",
+    ];
+    let ok = process_all(&paths, "incidents.log");
+    println!("Ніч 7: прочитано {ok} з {} логів, решта у incidents.log", paths.len());
+}
+
 fn main() {
     let server = CorporateServer { seed: String::from("vtfk-sid-perimeter-b7") };
     match forge_key_from_source(&server) {
@@ -63,6 +75,7 @@ fn main() {
 
     night5_demo();
     night6_demo();
+    night7_demo();
 }
 
 #[cfg(test)]
